@@ -80,9 +80,12 @@ Example:
 		slots := calculateTimeSlots(targetDate, zones, slotDuration)
 
 		// Output results
-		if format == "csv" {
+		switch format {
+		case "csv":
 			outputCSV(slots, zones)
-		} else {
+		case "markdown":
+			outputMarkdown(slots, zones)
+		default:
 			outputTable(slots, zones)
 		}
 
@@ -101,9 +104,9 @@ func init() {
 	cobra.OnInitialize(initConfig)
 
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.when-can-we.yaml)")
-	rootCmd.Flags().StringVarP(&date, "date", "d", time.Now().Format("2006-01-02"), "target date (YYYY-MM-DD)")
-	rootCmd.Flags().StringVarP(&format, "format", "f", "table", "output format (table/csv)")
-	rootCmd.Flags().StringVarP(&duration, "duration", "t", "1h", "time slot duration (e.g., 30m, 1h)")
+	rootCmd.Flags().StringVarP(&date, "date", "d", time.Now().Format("2006-01-02"), "date to find slots for (YYYY-MM-DD)")
+	rootCmd.Flags().StringVarP(&format, "format", "f", "table", "output format (table, markdown, csv)")
+	rootCmd.Flags().StringVarP(&duration, "time", "t", "30m", "time slot duration (e.g., 30m, 1h)")
 }
 
 // initConfig reads in config file and ENV variables if set.
